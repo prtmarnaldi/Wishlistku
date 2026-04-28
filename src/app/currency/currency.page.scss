@@ -1,0 +1,70 @@
+.currency-content {
+  --background: #1e1e24;
+}
+
+.transparent-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+.settings-padding {
+  padding: 20px;
+}
+
+.section-title {
+  color: #a0a5b1;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+
+.modern-list {
+  background: #2a2e35;
+  border-radius: 16px;
+  margin: 0;
+  
+  ion-item {
+    --background: transparent;
+    --color: #ffffff;
+    --border-color: rgba(255,255,255,0.05);
+
+    .currency-flag {
+      font-size: 24px;
+      margin-right: 12px;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #a0a5b1;
+      font-size: 12px;
+    }
+
+    ion-radio {
+      --color-checked: #34d399;
+    }
+
+    &.item-radio-checked {
+      h2 {
+        font-weight: 700;
+        color: #34d399;
+      }
+    }
+  }
+}
+
+.helper-text {
+  margin-top: 20px;
+  margin-left: 10px;
+  margin-right: 10px;
+  font-size: 13px;
+  color: #a0a5b1;
+  text-align: justify;
+}

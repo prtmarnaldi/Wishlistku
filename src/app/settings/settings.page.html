@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true" class="settings-content">
+  <div class="settings-container">
+
+    <!-- Profile Card -->
+    <div class="profile-card" routerLink="/profile">
+      <div class="avatar-wrapper">
+        <img [src]="profileAvatarUrl" class="avatar-img" alt="Avatar" />
+      </div>
+      <div class="profile-info">
+        <h2 class="profile-name">{{ profileName }}</h2>
+        <span class="profile-email">@{{ profileUsername }}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="forward-icon"></ion-icon>
+    </div>
+
+    <!-- Settings List -->
+    <div class="settings-list">
+
+
+
+      <div class="setting-item" routerLink="/tabs/notifications">
+        <div class="item-left">
+          <span class="emoji">📮</span>
+          <span class="label">{{ t('NOTIFICATIONS') }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="forward-icon"></ion-icon>
+      </div>
+
+
+
+      <div class="setting-item" routerLink="/memory">
+        <div class="item-left">
+          <span class="emoji">💿</span>
+          <span class="label">{{ t('MEMORY') }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="forward-icon"></ion-icon>
+      </div>
+
+      <div class="setting-item" routerLink="/about">
+        <div class="item-left">
+          <span class="emoji">ℹ️</span>
+          <span class="label">{{ t('ABOUT') }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="forward-icon"></ion-icon>
+      </div>
+
+      <!-- Logout -->
+      <div class="setting-item logout-item" (click)="confirmLogout()">
+        <div class="item-left">
+          <span class="emoji">🚪</span>
+          <span class="label logout-label">{{ t('LOGOUT') }}</span>
+        </div>
+        <ion-icon name="log-out-outline" class="forward-icon logout-icon"></ion-icon>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

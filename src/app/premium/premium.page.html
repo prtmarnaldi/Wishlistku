@@ -1,0 +1,115 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings" text="Kembali" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Premium</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="premium-content">
+  <div class="premium-container">
+
+    <!-- Active Premium Banner -->
+    <div class="active-banner" *ngIf="isPremium">
+      <ion-icon name="diamond"></ion-icon>
+      <div class="active-info">
+        <span class="active-title">Kamu adalah Member PRO! ✨</span>
+        <span class="active-sub">Nikmati semua fitur premium tanpa batas</span>
+      </div>
+    </div>
+
+    <!-- Pro Badge -->
+    <div class="pro-badge">
+      <div class="diamond-wrapper" [class.active]="isPremium">
+        <ion-icon name="diamond"></ion-icon>
+      </div>
+      <h2>WishlistKu PRO</h2>
+      <p>Wujudkan impianmu lebih cepat dengan fitur eksklusif</p>
+    </div>
+
+    <!-- Plan Selector -->
+    <div class="plan-selector" *ngIf="!isPremium">
+      <div class="plan-card" [class.selected]="selectedPlan === 'monthly'" (click)="selectedPlan = 'monthly'">
+        <span class="plan-name">Bulanan</span>
+        <span class="plan-price">Rp 29.000</span>
+        <span class="plan-period">/ bulan</span>
+      </div>
+      <div class="plan-card" [class.selected]="selectedPlan === 'yearly'" (click)="selectedPlan = 'yearly'">
+        <div class="best-value-badge">Terbaik</div>
+        <span class="plan-name">Tahunan</span>
+        <span class="plan-price">Rp 249.000</span>
+        <span class="plan-period">/ tahun</span>
+        <span class="plan-saving">Hemat 28%!</span>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features-card">
+      <div class="feature-item">
+        <div class="feature-icon-wrap">
+          <ion-icon name="infinite-outline"></ion-icon>
+        </div>
+        <div class="feature-text">
+          <span class="feat-title">Wishlist Tanpa Batas</span>
+          <span class="feat-sub">Gratis hanya 5 wishlist</span>
+        </div>
+        <ion-icon name="checkmark-circle" class="check-icon"></ion-icon>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-wrap">
+          <ion-icon name="bar-chart-outline"></ion-icon>
+        </div>
+        <div class="feature-text">
+          <span class="feat-title">Statistik Lengkap</span>
+          <span class="feat-sub">Grafik & laporan mendetail</span>
+        </div>
+        <ion-icon name="checkmark-circle" class="check-icon"></ion-icon>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-wrap">
+          <ion-icon name="color-palette-outline"></ion-icon>
+        </div>
+        <div class="feature-text">
+          <span class="feat-title">Tema Kustom</span>
+          <span class="feat-sub">Pilih warna favoritmu</span>
+        </div>
+        <ion-icon name="checkmark-circle" class="check-icon"></ion-icon>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-wrap">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </div>
+        <div class="feature-text">
+          <span class="feat-title">Notifikasi Cerdas</span>
+          <span class="feat-sub">Pengingat personal & AI tips</span>
+        </div>
+        <ion-icon name="checkmark-circle" class="check-icon"></ion-icon>
+      </div>
+
+      <div class="feature-item" style="margin-bottom: 0">
+        <div class="feature-icon-wrap">
+          <ion-icon name="ban-outline"></ion-icon>
+        </div>
+        <div class="feature-text">
+          <span class="feat-title">Tanpa Iklan</span>
+          <span class="feat-sub">Pengalaman bersih 100%</span>
+        </div>
+        <ion-icon name="checkmark-circle" class="check-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <ion-button expand="block" shape="round" class="upgrade-btn" (click)="confirmUpgrade()">
+      <ion-icon name="diamond-outline" slot="start" *ngIf="!isPremium"></ion-icon>
+      <ion-icon name="checkmark-circle-outline" slot="start" *ngIf="isPremium"></ion-icon>
+      {{ isPremium ? 'Kamu Sudah Premium ✨' : 'Upgrade Sekarang' }}
+    </ion-button>
+
+    <p class="terms-note">Dengan melanjutkan, kamu menyetujui syarat & ketentuan kami. Batalkan kapan saja.</p>
+
+  </div>
+</ion-content>

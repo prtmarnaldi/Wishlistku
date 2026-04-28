@@ -1,0 +1,186 @@
+.appearance-content {
+  --background: var(--ion-background-color);
+
+  .settings-container {
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section-wrapper {
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ion-color-medium);
+    margin-bottom: 12px;
+    margin-left: 8px;
+    font-weight: 600;
+  }
+
+  .modern-list {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    ion-item {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --inner-padding-end: 0;
+      --background: var(--ion-card-background);
+
+      .icon-wrapper {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 16px;
+
+        ion-icon {
+          font-size: 20px;
+          color: white;
+        }
+
+        &.dark-bg { background: linear-gradient(135deg, #6366f1, #a855f7); }
+        &.system-bg { background: linear-gradient(135deg, #64748b, #94a3b8); }
+      }
+
+      ion-label {
+        h2 {
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 2px;
+        }
+        p {
+          font-size: 12px;
+          color: var(--ion-color-medium);
+        }
+      }
+    }
+  }
+
+  .color-picker-card {
+    background: var(--ion-card-background);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    .picker-desc {
+      font-size: 14px;
+      color: var(--ion-color-medium);
+      margin-bottom: 16px;
+    }
+
+    .color-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+
+      .color-swatch {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px; // Squircle look
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 2px solid rgba(var(--ion-color-medium-rgb), 0.1);
+
+        ion-icon {
+          color: white;
+          font-size: 22px;
+          opacity: 0;
+          transform: scale(0.5);
+          transition: all 0.3s ease;
+        }
+
+        &:hover {
+          transform: scale(1.1);
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        &:active {
+          transform: scale(0.9);
+        }
+
+        &.active {
+          transform: scale(1.1);
+          box-shadow: 0 0 0 3px var(--ion-background-color), 0 0 0 6px var(--ion-color-primary);
+          border-color: transparent;
+          
+          ion-icon {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+      }
+    }
+  }
+
+  .preview-section {
+    margin-top: 32px;
+    animation: slideUp 0.6s ease-out;
+    
+    .preview-card {
+      background: var(--ion-card-background);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(var(--ion-color-medium-rgb), 0.1);
+      transition: all 0.4s ease;
+
+      .preview-header {
+        height: 44px;
+        opacity: 0.9;
+        transition: background-color 0.4s ease;
+      }
+
+      .preview-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .preview-line {
+          height: 8px;
+          background: var(--ion-color-step-200);
+          border-radius: 4px;
+          margin-bottom: 14px;
+          transition: background-color 0.4s ease;
+
+          &.long { width: 85%; }
+          &.medium { width: 55%; }
+        }
+
+        .preview-btn {
+          margin-top: 12px;
+          padding: 10px 32px;
+          border-radius: 24px;
+          color: white;
+          font-size: 14px;
+          font-weight: 700;
+          box-shadow: 0 6px 16px rgba(var(--ion-color-primary-rgb), 0.3);
+          transition: all 0.4s ease;
+        }
+      }
+    }
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.transparent-toolbar {
+  --background: transparent;
+  --border-width: 0;
+}

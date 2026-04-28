@@ -1,0 +1,79 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings" text="Kembali" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Memori & Data</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="memory-content">
+  <div class="settings-padding">
+
+    <!-- Storage Card -->
+    <div class="storage-card">
+      <div class="storage-header">
+        <ion-icon name="server" color="primary"></ion-icon>
+        <h2>Penyimpanan Lokal</h2>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill app-data" [style.width.%]="appDataPct"></div>
+          <div class="progress-fill cache-data" [style.width.%]="cacheDataPct"></div>
+        </div>
+      </div>
+
+      <div class="storage-legend">
+        <div class="legend-item">
+          <div class="dot base"></div>
+          <span>Data WishlistKu ({{ appDataMB }}MB)</span>
+        </div>
+        <div class="legend-item">
+          <div class="dot cache"></div>
+          <span>Cache Gambar ({{ cacheDataMB }}MB)</span>
+        </div>
+        <div class="legend-item">
+          <div class="dot free"></div>
+          <span>Kosong ({{ freeMB }}MB)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Summary -->
+    <div class="data-summary">
+      <div class="summary-item">
+        <ion-icon name="bookmark-outline"></ion-icon>
+        <div class="summary-info">
+          <span class="summary-value">{{ wishlistCount }}</span>
+          <span class="summary-label">Total Wishlist</span>
+        </div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="summary-item">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <div class="summary-info">
+          <span class="summary-value">{{ historyCount }}</span>
+          <span class="summary-label">Riwayat Tabungan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-section">
+      <p class="helper-text">
+        Membersihkan cache akan menghapus gambar sementara tanpa menghapus wishlist atau profil kamu.
+      </p>
+      <ion-button expand="block" class="clear-btn" (click)="clearCache()">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Bersihkan Cache ({{ cacheDataMB }}MB)
+      </ion-button>
+
+      <ion-button expand="block" class="reset-btn" (click)="clearAllData()">
+        <ion-icon name="nuclear-outline" slot="start"></ion-icon>
+        Reset Semua Data
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

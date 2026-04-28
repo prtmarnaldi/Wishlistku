@@ -1,0 +1,161 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="home-toolbar">
+    <ion-title>
+      <div class="header-title">
+        <span class="greeting">{{ t('GREETING') }}, {{ userName }}! 👋</span>
+        <span class="app-name">WishlistKu</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+
+  <!-- Top Summary Card -->
+  <div class="summary-card">
+    <div class="summary-left">
+      <span class="summary-label">{{ t('TOTAL_SAVED') }}</span>
+      <h2 class="summary-amount">{{ (totalSavings$ | async) || 0 | shortCurrency:currencySymbol }}</h2>
+      <div class="summary-progress-row">
+        <ion-progress-bar
+          [value]="((totalSavings$ | async) || 0) / (((totalTarget$ | async) || 1))"
+          color="light">
+        </ion-progress-bar>
+        <span class="summary-pct">
+          {{ ((((totalSavings$ | async) || 0) / (((totalTarget$ | async) || 1))) * 100) | number:'1.0-0' }}%
+        </span>
+      </div>
+      <span class="summary-target">dari {{ (totalTarget$ | async) || 0 | shortCurrency:currencySymbol }}</span>
+    </div>
+    <div class="summary-icon">
+      <ion-icon name="trending-up-outline"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Segment / Tabs -->
+  <div class="segment-container">
+    <ion-segment [(ngModel)]="segment" mode="ios">
+      <ion-segment-button value="active">
+        <ion-label>{{ t('ACTIVE_DREAMS') }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="achieved">
+        <ion-label>{{ t('ACHIEVED') }} 🏆</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Items List -->
+  <div class="items-container" *ngIf="items$ | async as allItems">
+    <ng-container *ngIf="getFilteredItems(allItems).length > 0; else emptyState">
+
+      <ion-card class="item-card" *ngFor="let item of getFilteredItems(allItems)">
+
+        <!-- Image Hero -->
+        <div class="card-hero" [style.background-image]="'url(' + item.imageUrl + ')'">
+          <div class="card-overlay"></div>
+          <ion-badge class="category-badge">{{ getCategoryLabel(item.category) }}</ion-badge>
+
+          <!-- Priority indicator -->
+          <div class="priority-chip" *ngIf="item.priority && item.status === 'active'"
+               [style.background]="getPriorityColor(item.priority) + '33'"
+               [style.border-color]="getPriorityColor(item.priority) + '66'">
+            <span [style.color]="getPriorityColor(item.priority)">
+              {{ getPriorityLabel(item.priority) }}
+            </span>
+          </div>
+
+          <div class="card-actions">
+            <ion-button fill="clear" color="light" class="action-btn" (click)="openHistoryModal(item)">
+              <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="light" class="action-btn" (click)="openItemModal(item)">
+              <ion-icon slot="icon-only" name="pencil-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" class="action-btn" (click)="deleteItem(item)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <ion-card-content>
+          <!-- Item Header -->
+          <div class="item-header">
+            <h3 class="item-name">{{ item.name }}</h3>
+            <span class="item-deadline" *ngIf="item.status === 'active'">
+              <ion-icon name="hourglass-outline"></ion-icon>
+              {{ getEstimatedMonths(item) }}
+            </span>
+          </div>
+
+          <!-- Notes -->
+          <p class="item-notes" *ngIf="item.notes">
+            <ion-icon name="document-text-outline"></ion-icon>
+            {{ item.notes }}
+          </p>
+
+          <!-- Pricing Row -->
+          <div class="pricing-info">
+            <div class="price-box saved">
+              <span class="label">{{ t('TOTAL_SAVED') }}</span>
+              <span class="amount green">{{ item.savedAmount | shortCurrency:currencySymbol }}</span>
+            </div>
+            <div class="price-box remaining" *ngIf="item.status === 'active'">
+              <span class="label">{{ t('REMAINING') }}</span>
+              <span class="amount orange">{{ getRemainingAmount(item) | shortCurrency:currencySymbol }}</span>
+            </div>
+            <div class="price-box target">
+              <span class="label">{{ t('TARGET') }}</span>
+              <span class="amount">{{ item.targetPrice | shortCurrency:currencySymbol }}</span>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div class="progress-section">
+            <div class="progress-text">
+              <span>{{ t('PROGRES') }}</span>
+              <span class="progress-pct"
+                    [style.color]="getPercentage(item) >= 1 ? '#10b981' : getPercentage(item) >= 0.75 ? '#f59e0b' : '#a78bfa'">
+                {{ getPercentage(item) | percent:'1.0-1' }}
+              </span>
+            </div>
+            <ion-progress-bar
+              [value]="getPercentage(item)"
+              [color]="getPercentage(item) >= 1 ? 'success' : 'primary'">
+            </ion-progress-bar>
+          </div>
+
+          <!-- Action -->
+          <div class="action-row" *ngIf="item.status === 'active'">
+            <ion-button expand="block" shape="round" class="save-btn" (click)="openSaveModal(item)">
+              <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+              {{ t('ADD_SAVINGS') }}
+            </ion-button>
+          </div>
+
+          <!-- Achieved Badge -->
+          <div class="achieved-badge" *ngIf="item.status === 'achieved'">
+            <ion-icon name="trophy"></ion-icon>
+            <span>{{ t('ACHIEVED') }}! 🎉</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+    </ng-container>
+
+    <!-- Empty State -->
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <ion-icon name="{{ segment === 'active' ? 'bookmark-outline' : 'trophy-outline' }}"></ion-icon>
+        </div>
+        <h3>{{ segment === 'active' ? t('EMPTY_STATE') : t('EMPTY_ACHIEVED') }}</h3>
+        <p>{{ segment === 'active' ? t('START_SAVING') : t('KEEP_SAVING') }}</p>
+        <ion-button *ngIf="segment === 'active'" shape="round" class="add-first-btn" (click)="openItemModal()">
+          <ion-icon name="add-outline" slot="start"></ion-icon>
+          {{ t('ADD_DREAM') }}
+        </ion-button>
+      </div>
+    </ng-template>
+  </div>
+
+</ion-content>

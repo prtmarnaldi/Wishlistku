@@ -1,0 +1,54 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="modal-toolbar">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()" color="medium">{{ t('CLOSE') }}</ion-button>
+    </ion-buttons>
+    <ion-title class="modal-title">{{ t('HISTORY_HEADER') }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="history-content ion-padding">
+
+  <!-- Item Summary Header -->
+  <div class="item-summary" *ngIf="item">
+    <div class="item-thumb" [style.background-image]="'url(' + item.imageUrl + ')'"></div>
+    <div class="item-summary-info">
+      <h3>{{ item.name }}</h3>
+      <span class="cat-badge">{{ getCategoryLabel(item.category) }}</span>
+    </div>
+    <div class="item-totals">
+      <span class="total-label">{{ t('TOTAL_SAVED') }}</span>
+      <span class="total-amount">{{ item.savedAmount | shortCurrency:currencySymbol }}</span>
+    </div>
+  </div>
+
+  <!-- No history state -->
+  <div class="empty-history" *ngIf="sortedHistory.length === 0">
+    <ion-icon name="receipt-outline"></ion-icon>
+    <p>{{ t('NO_HISTORY') }}</p>
+  </div>
+
+  <!-- History Timeline -->
+  <div class="history-timeline" *ngIf="sortedHistory.length > 0">
+    <h4 class="timeline-header">{{ sortedHistory.length }} {{ t('TRANSACTIONS') }}</h4>
+    <div class="timeline-item" *ngFor="let record of sortedHistory; let i = index">
+      <div class="timeline-left">
+        <div class="timeline-dot" [class.first]="i === 0"></div>
+        <div class="timeline-line" *ngIf="i < sortedHistory.length - 1"></div>
+      </div>
+      <div class="timeline-card">
+        <div class="record-top">
+          <div class="record-icon">
+            <ion-icon name="arrow-up-circle-outline"></ion-icon>
+          </div>
+          <div class="record-info">
+            <span class="record-note">{{ record.note || t('SAVING') }}</span>
+            <span class="record-date">{{ formatDate(record.date) }} · {{ formatTime(record.date) }}</span>
+          </div>
+          <span class="record-amount">+{{ record.amount | shortCurrency:currencySymbol }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

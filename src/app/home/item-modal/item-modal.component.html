@@ -1,0 +1,95 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="modal-toolbar">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()" color="medium">{{ t('CANCEL') }}</ion-button>
+    </ion-buttons>
+    <ion-title class="modal-title">{{ item ? t('EDIT_ITEM') : t('NEW_DREAM') }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="confirm()" [disabled]="itemForm.invalid" color="primary" strong="true">
+        {{ t('SAVE') }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding modal-content">
+  <form [formGroup]="itemForm">
+    <ion-list class="transparent-list">
+
+      <!-- Nama Barang -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-input [label]="t('ITEM_NAME')" labelPlacement="stacked" type="text"
+          formControlName="name" [placeholder]="t('ITEM_NAME_PLACEHOLDER')"></ion-input>
+      </ion-item>
+ 
+      <!-- Harga Target -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-input [label]="t('TARGET_PRICE')" labelPlacement="stacked" type="number"
+          formControlName="targetPrice" placeholder="15000000"></ion-input>
+      </ion-item>
+ 
+      <!-- Sudah Tersimpan -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-input [label]="t('SAVED_SO_FAR')" labelPlacement="stacked" type="number"
+          formControlName="savedAmount"></ion-input>
+      </ion-item>
+ 
+      <!-- Target Nabung Per Bulan -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-input [label]="t('MONTHLY_TARGET_LBL')" labelPlacement="stacked" type="number"
+          formControlName="monthlyTarget" [placeholder]="t('MONTHLY_TARGET_PLACEHOLDER')"></ion-input>
+      </ion-item>
+
+      <!-- Gambar -->
+      <div class="image-picker-section" (click)="takePicture()">
+        <div class="image-preview" *ngIf="selectedImagePreview; else emptyImage">
+          <img [src]="selectedImagePreview" alt="Preview Barang" />
+          <div class="edit-overlay"><ion-icon name="camera-reverse-outline"></ion-icon></div>
+        </div>
+        <ng-template #emptyImage>
+          <div class="empty-image-box">
+            <ion-icon name="camera-outline"></ion-icon>
+            <p>{{ t('TAP_TO_ADD_IMAGE') }}</p>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Kategori -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-select [label]="t('CATEGORY')" labelPlacement="stacked" formControlName="category">
+          <ion-select-option *ngFor="let cat of categories" [value]="cat.id">{{ cat.label }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+ 
+      <!-- Prioritas -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-select [label]="t('PRIORITY')" labelPlacement="stacked" formControlName="priority">
+          <ion-select-option *ngFor="let p of priorities" [value]="p.value">
+            {{ p.label }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Tanggal Target -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-label position="stacked" class="date-label">{{ t('TARGET_DATE') }}</ion-label>
+        <div class="date-btn-wrapper">
+          <ion-datetime-button datetime="datetime"></ion-datetime-button>
+        </div>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime id="datetime" presentation="date" formControlName="targetDate" [min]="minDate" [max]="maxDate"></ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-item>
+
+      <!-- Catatan -->
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-textarea [label]="t('NOTES')" labelPlacement="stacked"
+          formControlName="notes" [placeholder]="t('NOTES_PLACEHOLDER')"
+          [autoGrow]="true" rows="2"></ion-textarea>
+      </ion-item>
+
+    </ion-list>
+  </form>
+</ion-content>

@@ -1,0 +1,79 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings" text="Kembali" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pemberitahuan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="notifications-content">
+  <div class="settings-padding">
+
+    <h3 class="section-title">Pengingat Menabung</h3>
+    <ion-list inset="true" class="modern-list">
+
+      <ion-item lines="full">
+        <ion-icon name="alarm-outline" slot="start" class="item-icon blue-icon"></ion-icon>
+        <div class="label-container">
+          <ion-label>Pengingat Harian</ion-label>
+          <p>Notifikasi setiap hari untuk menabung</p>
+        </div>
+        <ion-toggle slot="end"
+          [checked]="settings.dailyReminder"
+          (ionChange)="onToggleChange('dailyReminder', $event)">
+        </ion-toggle>
+      </ion-item>
+
+
+
+      <ion-item lines="full">
+        <ion-icon name="calendar-outline" slot="start" class="item-icon yellow-icon"></ion-icon>
+        <div class="label-container">
+          <ion-label>Ringkasan Mingguan</ion-label>
+          <p>Laporan progres tabungan mingguan</p>
+        </div>
+        <ion-toggle slot="end"
+          [checked]="settings.weeklyReminder"
+          (ionChange)="onToggleChange('weeklyReminder', $event)">
+        </ion-toggle>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="warning-outline" slot="start" class="item-icon red-icon"></ion-icon>
+        <div class="label-container">
+          <ion-label>Peringatan Deadline</ion-label>
+          <p>Ingatkan 30 hari sebelum target</p>
+        </div>
+        <ion-toggle slot="end"
+          [checked]="settings.deadlineWarning"
+          (ionChange)="onToggleChange('deadlineWarning', $event)">
+        </ion-toggle>
+      </ion-item>
+
+    </ion-list>
+
+    <h3 class="section-title">Pencapaian</h3>
+    <ion-list inset="true" class="modern-list">
+
+      <ion-item lines="none">
+        <ion-icon name="trophy-outline" slot="start" class="item-icon green-icon"></ion-icon>
+        <div class="label-container">
+          <ion-label>Notifikasi Pencapaian</ion-label>
+          <p>Saat wishlist berhasil 100% tercapai</p>
+        </div>
+        <ion-toggle slot="end"
+          [checked]="settings.achievementAlert"
+          (ionChange)="onToggleChange('achievementAlert', $event)">
+        </ion-toggle>
+      </ion-item>
+
+    </ion-list>
+
+    <div class="notif-note">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <span>Notifikasi disimpan secara lokal. Aktifkan izin notifikasi di pengaturan perangkat Anda.</span>
+    </div>
+
+  </div>
+</ion-content>

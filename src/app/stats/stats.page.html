@@ -1,0 +1,139 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="stats-toolbar">
+    <ion-title>
+      <div class="header-title">
+        <span class="title-sub">{{ t('ANALYSIS') }}</span>
+        <span class="title-main">{{ t('STATISTICS') }}</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="stats-content">
+  <div class="stats-container" *ngIf="stats">
+
+    <!-- Overview Cards Row -->
+    <div class="overview-row">
+      <div class="overview-card purple">
+        <ion-icon name="wallet-outline"></ion-icon>
+        <span class="ov-value">{{ formatCurrency(stats.totalSaved) }}</span>
+        <span class="ov-label">{{ t('TOTAL_SAVED') }}</span>
+      </div>
+      <div class="overview-card pink">
+        <ion-icon name="flag-outline"></ion-icon>
+        <span class="ov-value">{{ formatCurrency(stats.totalTarget) }}</span>
+        <span class="ov-label">{{ t('TOTAL_TARGET') }}</span>
+      </div>
+    </div>
+
+    <div class="overview-row">
+      <div class="overview-card teal">
+        <ion-icon name="bookmark-outline"></ion-icon>
+        <span class="ov-value">{{ stats.totalItems }}</span>
+        <span class="ov-label">{{ t('TOTAL_WISHLIST') }}</span>
+      </div>
+      <div class="overview-card green">
+        <ion-icon name="trophy-outline"></ion-icon>
+        <span class="ov-value">{{ stats.achievedItems }}</span>
+        <span class="ov-label">{{ t('ACHIEVED') }}</span>
+      </div>
+    </div>
+
+    <!-- Overall Progress -->
+    <div class="section-card">
+      <div class="section-header">
+        <ion-icon name="pie-chart-outline" class="section-icon"></ion-icon>
+        <h3>{{ t('OVERALL_PROGRESS') }}</h3>
+      </div>
+      <div class="donut-wrapper">
+        <div class="donut-chart">
+          <svg viewBox="0 0 100 100" class="donut-svg">
+            <circle class="donut-track" cx="50" cy="50" r="38" fill="none" stroke-width="10"/>
+            <circle class="donut-progress" cx="50" cy="50" r="38" fill="none" stroke-width="10"
+              [attr.stroke-dasharray]="(stats.overallProgress * 239.0) + ' ' + (239.0 - stats.overallProgress * 239.0)"
+              stroke-dashoffset="59.75"/>
+          </svg>
+          <div class="donut-center">
+            <span class="donut-pct">{{ (stats.overallProgress * 100) | number:'1.0-1' }}%</span>
+            <span class="donut-label">{{ t('PROGRES') }}</span>
+          </div>
+        </div>
+        <div class="progress-legend">
+          <div class="legend-item">
+            <span class="dot purple-dot"></span>
+            <span>{{ t('TOTAL_SAVED') }}: {{ formatCurrency(stats.totalSaved) }}</span>
+          </div>
+          <div class="legend-item">
+            <span class="dot gray-dot"></span>
+            <span>{{ t('REMAINING') }}: {{ formatCurrency(stats.totalTarget - stats.totalSaved) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Bar Chart -->
+    <div class="section-card" *ngIf="stats.monthlySavings.length > 0">
+      <div class="section-header">
+        <ion-icon name="bar-chart-outline" class="section-icon"></ion-icon>
+        <h3>{{ t('MONTHLY_SAVINGS') }}</h3>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-group" *ngFor="let m of stats.monthlySavings">
+          <div class="bar-wrapper">
+            <span class="bar-amount">{{ formatCurrency(m.amount) }}</span>
+            <div class="bar" [style.height.%]="getBarHeight(m.amount)"></div>
+          </div>
+          <span class="bar-label">{{ formatMonth(m.month) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Breakdown -->
+    <div class="section-card" *ngIf="stats.categoryBreakdown.length > 0">
+      <div class="section-header">
+        <ion-icon name="layers-outline" class="section-icon"></ion-icon>
+        <h3>{{ t('BY_CATEGORY') }}</h3>
+      </div>
+      <div class="category-list">
+        <div class="category-item" *ngFor="let cat of stats.categoryBreakdown; let i = index">
+          <div class="cat-dot" [style.background]="getCategoryColor(i)"></div>
+          <div class="cat-info">
+            <span class="cat-name">{{ getCategoryLabel(cat.category) }}</span>
+            <span class="cat-count">{{ cat.count }} {{ t('ITEM') }}</span>
+          </div>
+          <span class="cat-saved" [style.color]="getCategoryColor(i)">{{ formatCurrency(cat.saved) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Wishlists by Progress -->
+    <div class="section-card" *ngIf="getTopItems().length > 0">
+      <div class="section-header">
+        <ion-icon name="trending-up-outline" class="section-icon"></ion-icon>
+        <h3>{{ t('CLOSEST_WISHLIST') }}</h3>
+      </div>
+      <div class="top-items">
+        <div class="top-item" *ngFor="let item of getTopItems(); let i = index">
+          <div class="rank-badge" [class]="'rank-' + (i + 1)">{{ i + 1 }}</div>
+          <div class="top-item-img" [style.background-image]="'url(' + item.imageUrl + ')'"></div>
+          <div class="top-item-info">
+            <span class="top-name">{{ item.name }}</span>
+            <div class="mini-progress-bar">
+              <div class="mini-progress-fill" [style.width.%]="getPercentage(item)"></div>
+            </div>
+            <span class="top-pct">{{ getPercentage(item) | number:'1.0-1' }}%</span>
+          </div>
+          <span class="priority-tag">{{ getPriorityLabel(item.priority) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-stats" *ngIf="stats.totalItems === 0">
+      <ion-icon name="analytics-outline"></ion-icon>
+      <h3>{{ t('EMPTY_STATS_TITLE') }}</h3>
+      <p>{{ t('EMPTY_STATS_MSG') }}</p>
+    </div>
+
+  </div>
+</ion-content>

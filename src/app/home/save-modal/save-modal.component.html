@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="modal-toolbar">
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Batal</ion-button>
+    </ion-buttons>
+    <ion-title class="modal-title">Tambah Tabungan</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="primary" strong="true" [disabled]="saveForm.invalid" (click)="confirm()">
+        Simpan
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding modal-content">
+  <!-- Item Info -->
+  <div class="save-item-info" *ngIf="item">
+    <div class="item-thumb" [style.background-image]="'url(' + item.imageUrl + ')'"></div>
+    <div class="item-meta">
+      <span class="item-meta-name">{{ item.name }}</span>
+      <span class="item-meta-progress">{{ item.savedAmount | currency:'Rp ':'symbol':'1.0-0' }} / {{ item.targetPrice | currency:'Rp ':'symbol':'1.0-0' }}</span>
+    </div>
+  </div>
+
+  <div class="save-header">
+    <div class="icon-wrapper">
+      <ion-icon name="wallet" color="primary"></ion-icon>
+    </div>
+    <p>Berapa yang ingin Anda tabung hari ini?</p>
+  </div>
+
+  <form [formGroup]="saveForm">
+    <ion-list class="transparent-list">
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-input label="Nominal (Rp)" labelPlacement="stacked" type="number"
+          formControlName="amount" placeholder="Misal: 50000" [autofocus]="true"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item form-margin" lines="none">
+        <ion-input label="Catatan (opsional)" labelPlacement="stacked" type="text"
+          formControlName="note" placeholder="Misal: Bonus gaji, hasil freelance..."></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" shape="round" color="primary" class="main-save-btn"
+      [disabled]="saveForm.invalid" (click)="confirm()">
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      Tambahkan ke Celengan
+    </ion-button>
+  </form>
+</ion-content>

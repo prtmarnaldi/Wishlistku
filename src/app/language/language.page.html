@@ -1,0 +1,31 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings" text="Kembali" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Bahasa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="language-content">
+  <div class="settings-padding">
+    <h3 class="section-title">Pilih Bahasa Utama</h3>
+
+    <ion-list inset="true" class="modern-list">
+      <ion-radio-group [value]="selectedLanguage" (ionChange)="onLanguageChange($event)">
+        <ion-item *ngFor="let lang of languages; let last = last" [lines]="last ? 'none' : 'full'">
+          <span class="lang-flag" slot="start">{{ lang.flag }}</span>
+          <ion-label>
+            <h2>{{ lang.name }}</h2>
+            <p>{{ lang.localName }}</p>
+          </ion-label>
+          <ion-radio slot="end" [value]="lang.code"></ion-radio>
+        </ion-item>
+      </ion-radio-group>
+    </ion-list>
+
+    <p class="helper-text">
+      Perubahan bahasa akan diterapkan setelah restart aplikasi.
+    </p>
+  </div>
+</ion-content>

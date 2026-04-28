@@ -1,0 +1,423 @@
+.home-toolbar {
+  --background: #f8fafc;
+
+  .header-title {
+    display: flex;
+    flex-direction: column;
+
+    .greeting {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .app-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e293b;
+      background: var(--accent-linear-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+.home-content {
+  --background: #f8fafc;
+}
+
+// ── Summary Card ──────────────────────────────────────────
+.summary-card {
+  margin: 16px;
+  padding: 22px 24px;
+  background: var(--accent-linear-gradient-alt);
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+  color: white;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .summary-left {
+    z-index: 1;
+    flex: 1;
+
+    .summary-label {
+      font-size: 13px;
+      opacity: 0.8;
+      font-weight: 500;
+    }
+
+    .summary-amount {
+      margin: 6px 0 10px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .summary-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+
+      ion-progress-bar {
+        flex: 1;
+        height: 5px;
+        border-radius: 4px;
+        --background: rgba(255,255,255,0.2);
+        --progress-background: rgba(255,255,255,0.9);
+      }
+
+      .summary-pct {
+        font-size: 12px;
+        font-weight: 700;
+        opacity: 0.9;
+        min-width: 36px;
+        text-align: right;
+      }
+    }
+
+    .summary-target {
+      font-size: 12px;
+      opacity: 0.7;
+      background: rgba(255,255,255,0.15);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+  }
+
+  .summary-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    z-index: 1;
+    margin-left: 16px;
+    flex-shrink: 0;
+
+    ion-icon {
+      font-size: 24px;
+      color: white;
+    }
+  }
+}
+
+// ── Segment ───────────────────────────────────────────────
+.segment-container {
+  padding: 0 16px;
+  margin-bottom: 20px;
+
+  ion-segment {
+    background: white;
+    padding: 4px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+
+    ion-segment-button {
+      --color-checked: #ffffff;
+      --indicator-color: var(--ion-color-primary);
+      --border-radius: 8px;
+      font-weight: 600;
+      min-height: 40px;
+
+      ion-label { margin: 8px 0; }
+    }
+  }
+}
+
+// ── Cards ─────────────────────────────────────────────────
+.items-container {
+  padding: 0 16px 100px;
+
+  .item-card {
+    margin: 0 0 20px 0;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(148, 163, 184, 0.12);
+    background: white;
+    overflow: hidden;
+
+    .card-hero {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+
+      .card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom,
+          rgba(0,0,0,0.45) 0%,
+          rgba(0,0,0,0) 45%,
+          rgba(0,0,0,0.55) 100%);
+      }
+
+      .category-badge {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        background: rgba(255,255,255,0.18);
+        color: white;
+        backdrop-filter: blur(10px);
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        border: 1px solid rgba(255,255,255,0.25);
+      }
+
+      // Priority chip (replaces dot)
+      .priority-chip {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 4px 10px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        backdrop-filter: blur(8px);
+
+        span {
+          font-size: 11px;
+          font-weight: 700;
+        }
+      }
+
+      .card-actions {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        display: flex;
+        background: rgba(0,0,0,0.3);
+        border-radius: 20px;
+        padding: 2px;
+        backdrop-filter: blur(8px);
+
+        .action-btn {
+          --padding-start: 8px;
+          --padding-end: 8px;
+          margin: 0;
+          height: 34px;
+          border-radius: 50%;
+        }
+      }
+    }
+
+    ion-card-content {
+      padding: 18px 18px 20px;
+
+      .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        gap: 10px;
+
+        .item-name {
+          margin: 0;
+          font-size: 17px;
+          font-weight: 700;
+          color: #1e293b;
+          flex: 1;
+        }
+
+        .item-deadline {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 11px;
+          color: #db2777;
+          background: #fdf2f8;
+          padding: 5px 9px;
+          border-radius: 8px;
+          font-weight: 600;
+          white-space: nowrap;
+          flex-shrink: 0;
+
+          ion-icon { font-size: 13px; }
+        }
+      }
+
+      .item-notes {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 12px;
+        color: #64748b;
+        margin: 0 0 14px;
+        padding: 8px 12px;
+        background: #f8fafc;
+        border-radius: 8px;
+        border-left: 3px solid var(--ion-color-primary-tint);
+        line-height: 1.4;
+
+        ion-icon {
+          font-size: 13px;
+          flex-shrink: 0;
+          margin-top: 1px;
+          color: var(--ion-color-primary);
+        }
+      }
+
+      // 3-column pricing
+      .pricing-info {
+        display: flex;
+        justify-content: space-between;
+        background: #f8fafc;
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        gap: 4px;
+
+        .price-box {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+
+          &.remaining { text-align: center; }
+          &.target    { text-align: right; }
+
+          .label {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 3px;
+          }
+
+          .amount {
+            font-weight: 700;
+            font-size: 13px;
+            color: #0f172a;
+
+            &.green  { color: #059669; }
+            &.orange { color: #d97706; }
+          }
+        }
+      }
+
+      // Progress
+      .progress-section {
+        margin-bottom: 14px;
+
+        .progress-text {
+          display: flex;
+          justify-content: space-between;
+          font-size: 12px;
+          font-weight: 600;
+          color: #475569;
+          margin-bottom: 7px;
+
+          .progress-pct {
+            font-weight: 700;
+            font-size: 13px;
+          }
+        }
+
+        ion-progress-bar {
+          height: 8px;
+          border-radius: 4px;
+          --background: #e2e8f0;
+          --progress-background: var(--accent-linear-gradient);
+        }
+      }
+
+      .action-row { margin-top: 2px; }
+
+      .save-btn {
+        margin: 0;
+        --border-radius: 14px;
+        height: 48px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        --background: rgba(var(--ion-color-primary-rgb), 0.1);
+        --color: var(--ion-color-primary);
+        --box-shadow: none;
+        border: 1.5px solid rgba(var(--ion-color-primary-rgb), 0.2);
+      }
+
+      .achieved-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px;
+        background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(5,150,105,0.05));
+        border-radius: 14px;
+        border: 1px solid rgba(16,185,129,0.2);
+
+        ion-icon { font-size: 22px; color: #059669; }
+        span { font-size: 14px; font-weight: 700; color: #059669; }
+      }
+    }
+  }
+}
+
+// ── Empty State ───────────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 60px 20px 40px;
+  animation: fadeIn 0.4s ease;
+
+  .empty-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(219,39,119,0.08));
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+
+    ion-icon {
+      font-size: 40px;
+      color: var(--ion-color-primary-tint);
+    }
+  }
+
+  h3 {
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .add-first-btn {
+    --background: var(--accent-linear-gradient);
+    --box-shadow: 0 6px 16px rgba(124,58,237,0.3);
+    font-weight: 700;
+    height: 48px;
+    min-width: 180px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

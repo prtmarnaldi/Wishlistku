@@ -1,0 +1,31 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings" text="Kembali" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mata Uang</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="currency-content">
+  <div class="settings-padding">
+    <h3 class="section-title">Pilih Mata Uang Dasar</h3>
+
+    <ion-list inset="true" class="modern-list">
+      <ion-radio-group [value]="selectedCurrency" (ionChange)="onCurrencyChange($event)">
+        <ion-item *ngFor="let curr of currencies; let last = last" [lines]="last ? 'none' : 'full'">
+          <span class="currency-flag" slot="start">{{ curr.flag }}</span>
+          <ion-label>
+            <h2>{{ curr.name }}</h2>
+            <p>{{ curr.code.toUpperCase() }} · {{ curr.symbol }}</p>
+          </ion-label>
+          <ion-radio slot="end" [value]="curr.code"></ion-radio>
+        </ion-item>
+      </ion-radio-group>
+    </ion-list>
+
+    <p class="helper-text">
+      Mata uang ini digunakan untuk menampilkan semua nilai dan estimasi di seluruh wishlist kamu.
+    </p>
+  </div>
+</ion-content>

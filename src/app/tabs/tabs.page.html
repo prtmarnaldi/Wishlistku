@@ -1,0 +1,47 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom" class="custom-tab-bar">
+
+    <!-- Kiri 1: Wishlists -->
+    <ion-tab-button tab="home" class="tab-btn">
+      <div class="tab-icon-wrap">
+        <ion-icon name="bookmark-outline"></ion-icon>
+      </div>
+      <ion-label>{{ t('WISHLISTS') }}</ion-label>
+    </ion-tab-button>
+
+    <!-- Kiri 2: Statistik -->
+    <ion-tab-button tab="stats" class="tab-btn">
+      <div class="tab-icon-wrap">
+        <ion-icon name="bar-chart-outline"></ion-icon>
+      </div>
+      <ion-label>{{ t('STATISTICS') }}</ion-label>
+    </ion-tab-button>
+
+    <!-- Gap tengah untuk FAB -->
+    <div class="fab-gap"></div>
+
+    <!-- Kanan 1: Notifikasi -->
+    <ion-tab-button tab="notifications" class="tab-btn">
+      <div class="tab-icon-wrap">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </div>
+      <ion-label>{{ t('NOTIFICATIONS') }}</ion-label>
+    </ion-tab-button>
+
+    <!-- Kanan 2: Pengaturan -->
+    <ion-tab-button tab="settings" class="tab-btn">
+      <div class="tab-icon-wrap">
+        <ion-icon name="settings-outline"></ion-icon>
+      </div>
+      <ion-label>{{ t('SETTINGS') }}</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-tabs>
+
+<!-- FAB melayang di tengah -->
+<ion-fab vertical="bottom" horizontal="center" slot="fixed" class="center-fab">
+  <ion-fab-button class="main-fab" (click)="openAddWishlistModal()">
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

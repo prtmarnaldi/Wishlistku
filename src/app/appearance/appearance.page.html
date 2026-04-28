@@ -1,0 +1,72 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings" [text]="t('BACK')" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ t('APPEARANCE') }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="appearance-content">
+  <div class="settings-container">
+    
+    <div class="section-wrapper">
+      <h3 class="section-title">{{ t('THEME_APP') }}</h3>
+      <ion-list inset="true" class="modern-list">
+        <ion-item lines="full">
+          <div class="icon-wrapper dark-bg" slot="start">
+            <ion-icon name="moon-outline"></ion-icon>
+          </div>
+          <ion-label>
+            <h2>{{ t('DARK_MODE') }}</h2>
+            <p>{{ t('DARK_MODE_DESC') }}</p>
+          </ion-label>
+          <ion-toggle slot="end" [checked]="isDarkMode" (ionChange)="toggleDarkMode($event)" [disabled]="isSystemMode"></ion-toggle>
+        </ion-item>
+        
+        <ion-item lines="none">
+          <div class="icon-wrapper system-bg" slot="start">
+            <ion-icon name="contrast-outline"></ion-icon>
+          </div>
+          <ion-label>
+            <h2>{{ t('SYSTEM_THEME') }}</h2>
+            <p>{{ t('SYSTEM_THEME_DESC') }}</p>
+          </ion-label>
+          <ion-toggle slot="end" [checked]="isSystemMode" (ionChange)="toggleSystemMode($event)"></ion-toggle>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div class="section-wrapper">
+      <h3 class="section-title">{{ t('ACCENT_COLOR') }}</h3>
+      <div class="color-picker-card">
+        <p class="picker-desc">{{ t('ACCENT_COLOR_DESC') }}</p>
+        <div class="color-grid">
+          <div 
+            *ngFor="let color of accentColors" 
+            class="color-swatch" 
+            [style.background-color]="color"
+            [class.active]="selectedAccent === color"
+            (click)="selectAccent(color)">
+            <ion-icon name="checkmark-outline" *ngIf="selectedAccent === color"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <h3 class="section-title">{{ t('PREVIEW') }}</h3>
+      <div class="preview-card">
+        <div class="preview-header" [style.background-color]="selectedAccent"></div>
+        <div class="preview-body">
+          <div class="preview-line long"></div>
+          <div class="preview-line medium"></div>
+          <div class="preview-btn" [style.background-color]="selectedAccent">
+            {{ t('SAMPLE_BUTTON') }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,96 @@
+.notifications-content {
+  --background: #1e1e24;
+}
+
+.transparent-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+.settings-padding {
+  padding: 20px;
+}
+
+.section-title {
+  color: #a0a5b1;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  margin-top: 25px;
+}
+
+.modern-list {
+  background: #2a2e35;
+  border-radius: 16px;
+  margin: 0;
+  
+  ion-item {
+    --background: transparent;
+    --color: #ffffff;
+    --border-color: rgba(255,255,255,0.05);
+    padding-top: 8px;
+    padding-bottom: 8px;
+
+    .label-container {
+      display: flex;
+      flex-direction: column;
+      
+      ion-label {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 4px !important;
+      }
+      p {
+        color: #a0a5b1;
+        font-size: 12px;
+        margin: 0;
+      }
+    }
+
+    .item-icon {
+      margin-right: 16px;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 20px;
+    }
+
+    .red-icon    { background: rgba(248, 113, 113, 0.15); color: #f87171; }
+    .blue-icon   { background: rgba(96, 165, 250, 0.15);  color: #60a5fa; }
+    .yellow-icon { background: rgba(251, 191, 36, 0.15);  color: #fbbf24; }
+    .gray-icon   { background: rgba(156, 163, 175, 0.15); color: #9ca3af; }
+    .green-icon  { background: rgba(52, 211, 153, 0.15);  color: #34d399; }
+
+    ion-toggle {
+      --track-background-checked: #34d399;
+    }
+  }
+}
+
+
+
+.notif-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+
+  ion-icon {
+    font-size: 16px;
+    color: #60a5fa;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  span {
+    font-size: 12px;
+    color: #a0a5b1;
+    line-height: 1.5;
+  }
+}

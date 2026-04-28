@@ -1,0 +1,7 @@
+{
+  "name": "WishlistKu",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
